@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CORSFIXER</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        width: 320px;
+        margin: 0;
+        background: #0b0f19;
+        color: #e8ecf6;
+        font: 14px/1.5 system-ui, sans-serif;
+      }
+      main { padding: 18px; }
+      h1 { margin: 0; font-size: 15px; letter-spacing: 0.12em; }
+      p { color: #94a0bd; font-size: 12px; }
+      label { display: block; margin: 18px 0 6px; color: #94a0bd; font-size: 11px; }
+      input {
+        width: 100%;
+        border: 1px solid #303a58;
+        border-radius: 6px;
+        padding: 9px;
+        background: #0a0e18;
+        color: #e8ecf6;
+      }
+      .actions { display: flex; gap: 8px; margin-top: 10px; }
+      button {
+        flex: 1;
+        border: 1px solid #303a58;
+        border-radius: 6px;
+        padding: 9px;
+        background: #1b2032;
+        color: #e8ecf6;
+        cursor: pointer;
+      }
+      button.primary { border-color: #3b82f6; background: #3b82f6; color: #06101f; font-weight: 700; }
+      button:disabled { cursor: not-allowed; opacity: 0.5; }
+      #status { min-height: 18px; margin-bottom: 0; }
+      .note { border-top: 1px solid #242c44; padding-top: 12px; }
+    </style>
+    <script src="popup.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <h1>CORSFIXER</h1>
+      <p>Save the app URL so this popup can open your debugger.</p>
+      <label for="app-url">CORSFIXER app URL</label>
+      <input id="app-url" type="url" placeholder="https://your-app.example.com" />
+      <div class="actions">
+        <button id="save-url" class="primary" type="button">Save URL</button>
+        <button id="open-app" type="button" disabled>Open app</button>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+      <p class="note">Automatic request capture and evidence handoff are not enabled in this starter extension.</p>
+    </main>
+  </body>
+</html>

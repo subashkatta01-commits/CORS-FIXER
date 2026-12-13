@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "CORSFIXER App Helper",
+  "version": "1.0.0",
+  "description": "Save your CORSFIXER app URL and open the dashboard from the popup.",
+  "permissions": ["storage"],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "CORSFIXER App Helper"
+  }
+}

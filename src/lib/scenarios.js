@@ -1,0 +1,160 @@
+const API_URL = "http://localhost:4000/api/orders";
+const FRONTEND_ORIGIN = "http://localhost:5173";
+const BACKEND_ORIGIN = "http://localhost:4000";
+
+export const SCENARIOS = [
+  {
+    id: "cors-missing-header",
+    short: "CORS header missing",
+    name: "CORS header missing",
+    hint: "The response is missing Access-Control-Allow-Origin",
+    description: "The API response does not allow the frontend origin.",
+    evidence: {
+      message: `Access to fetch at '${API_URL}' from origin '${FRONTEND_ORIGIN}' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.`,
+      apiUrl: API_URL,
+      frontendOrigin: FRONTEND_ORIGIN,
+      backendOrigin: BACKEND_ORIGIN,
+      method: "GET",
+      status: 200,
+      responseHeaders: { "content-type": "application/json" },
+      frontendFramework: "react",
+      backendFramework: "express",
+    },
+  },
+  {
+    id: "server-down",
+    short: "Server down",
+    name: "Server down",
+    hint: "The connection is refused because the backend is unreachable",
+    description: "Nothing is listening on localhost:4000.",
+    evidence: {
+      message: `Failed to fetch: net::ERR_CONNECTION_REFUSED. Nothing is listening on :4000 — the connection is refused.`,
+      apiUrl: API_URL,
+      frontendOrigin: FRONTEND_ORIGIN,
+      backendOrigin: BACKEND_ORIGIN,
+      method: "GET",
+      status: null,
+      frontendFramework: "react",
+      backendFramework: "express",
+    },
+  },
+  {
+    id: "route-not-found",
+    short: "404 route",
+    name: "404 route",
+    hint: "The API returned 404 for this endpoint",
+    description: "The requested API route does not exist.",
+    evidence: {
+      message: `GET ${API_URL} returned 404 Not Found`,
+      apiUrl: API_URL,
+      frontendOrigin: FRONTEND_ORIGIN,
+      backendOrigin: BACKEND_ORIGIN,
+      method: "GET",
+      status: 404,
+      responseHeaders: { "content-type": "application/json" },
+      frontendFramework: "react",
+      backendFramework: "express",
+    },
+  },
+  {
+    id: "unauthorized",
+    short: "401 unauthorized",
+    name: "401 unauthorized",
+    hint: "The API rejected the request because it is not authenticated",
+    description: "The endpoint requires valid authentication.",
+    evidence: {
+      message: `GET ${API_URL} returned 401 Unauthorized`,
+      apiUrl: API_URL,
+      frontendOrigin: FRONTEND_ORIGIN,
+      backendOrigin: BACKEND_ORIGIN,
+      method: "GET",
+      status: 401,
+      responseHeaders: { "content-type": "application/json" },
+      frontendFramework: "react",
+      backendFramework: "express",
+    },
+  },
+  {
+    id: "preflight-405",
+    short: "Preflight 405",
+    name: "Preflight 405",
+    hint: "The server rejects the browser's OPTIONS preflight",
+    description: "OPTIONS preflight requests are not handled by the API.",
+    evidence: {
+      message: `Response to preflight request doesn't pass access control check: It does not have HTTP ok status. OPTIONS ${API_URL} returned 405`,
+      apiUrl: API_URL,
+      frontendOrigin: FRONTEND_ORIGIN,
+      backendOrigin: BACKEND_ORIGIN,
+      method: "PUT",
+      status: 405,
+      responseHeaders: { allow: "GET, POST" },
+      frontendFramework: "react",
+      backendFramework: "express",
+    },
+  },
+  {
+    id: "request-timeout",
+    short: "Request timeout",
+    name: "Request timeout",
+    hint: "The request timed out before the API responded",
+    description: "The backend did not respond within the request timeout.",
+    evidence: {
+      message: "Failed to fetch: net::ERR_TIMED_OUT while waiting for the API response",
+      apiUrl: API_URL,
+      frontendOrigin: FRONTEND_ORIGIN,
+      backendOrigin: BACKEND_ORIGIN,
+      method: "GET",
+      status: null,
+      frontendFramework: "react",
+      backendFramework: "express",
+    },
+  },
+  {
+    id: "header-blocked",
+    short: "Header blocked",
+    name: "Header blocked",
+    hint: "The preflight response does not allow a requested header",
+    description: "The API does not allow the X-Client-Version request header.",
+    evidence: {
+      message: "Request header field x-client-version is not allowed by Access-Control-Allow-Headers in preflight response",
+      apiUrl: API_URL,
+      frontendOrigin: FRONTEND_ORIGIN,
+      backendOrigin: BACKEND_ORIGIN,
+      method: "POST",
+      status: 204,
+      requestHeaders: { "x-client-version": "1.0" },
+      responseHeaders: {
+        "access-control-allow-origin": FRONTEND_ORIGIN,
+        "access-control-allow-methods": "GET, POST",
+        "access-control-allow-headers": "content-type",
+      },
+      frontendFramework: "react",
+      backendFramework: "express",
+    },
+  },
+  {
+    id: "mixed-content",
+    short: "Mixed content",
+    name: "Mixed content",
+    hint: "An HTTPS page is trying to call an insecure HTTP API",
+    description: "The browser blocks the insecure API request.",
+    evidence: {
+      message: "Mixed Content: The page at 'https://app.example.com' was loaded over HTTPS, but requested an insecure XMLHttpRequest endpoint 'http://api.example.com/data'.",
+      apiUrl: "http://api.example.com/data",
+      frontendOrigin: "https://app.example.com",
+      backendOrigin: "http://api.example.com",
+      method: "GET",
+      status: null,
+      frontendFramework: "react",
+      backendFramework: "express",
+    },
+  },
+];
+
+export function getScenario(id) {
+  return SCENARIOS.find((scenario) => scenario.id === id) || null;
+}
+
+export function getAllScenarios() {
+  return SCENARIOS;
+}

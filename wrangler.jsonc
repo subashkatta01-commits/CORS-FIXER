@@ -1,0 +1,13 @@
+{
+  // Wrangler configuration for Cloudflare Workers deployment
+  // Note: The Cloudflare Vite plugin uses cloudflare.config.ts instead of wrangler.jsonc
+  // This file is kept for reference and Wrangler CLI commands
+
+  "name": "base44-app",
+  "main": "src/server.js",
+  "compatibility_date": "2024-01-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true
+  }
+}

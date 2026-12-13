@@ -1,0 +1,167 @@
+{
+  "name": "DebugSession",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Short label for the session"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "manual",
+        "extension"
+      ],
+      "enumColors": [
+        "blue",
+        "purple"
+      ],
+      "default": "manual"
+    },
+    "error_message": {
+      "type": "string"
+    },
+    "api_url": {
+      "type": "string"
+    },
+    "frontend_origin": {
+      "type": "string"
+    },
+    "backend_origin": {
+      "type": "string"
+    },
+    "http_method": {
+      "type": "string"
+    },
+    "status_code": {
+      "type": "number"
+    },
+    "frontend_framework": {
+      "type": "string"
+    },
+    "backend_framework": {
+      "type": "string"
+    },
+    "request_headers": {
+      "type": "string"
+    },
+    "response_headers": {
+      "type": "string"
+    },
+    "request_payload": {
+      "type": "string"
+    },
+    "frontend_code": {
+      "type": "string"
+    },
+    "backend_code": {
+      "type": "string"
+    },
+    "screenshot_uri": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string"
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "critical",
+        "high",
+        "medium",
+        "low",
+        "info"
+      ],
+      "enumColors": [
+        "red",
+        "pink",
+        "yellow",
+        "blue",
+        "gray"
+      ],
+      "default": "medium"
+    },
+    "confidence": {
+      "type": "number"
+    },
+    "diagnosis": {
+      "type": "object",
+      "description": "Full structured diagnosis returned by the engine"
+    },
+    "previous_diagnosis": {
+      "type": "object",
+      "description": "Diagnosis captured before the latest retest"
+    },
+    "fix_applied": {
+      "type": "boolean",
+      "default": false
+    },
+    "verification_status": {
+      "type": "string",
+      "enum": [
+        "unverified",
+        "applied",
+        "resolved",
+        "still_failing"
+      ],
+      "enumColors": [
+        "gray",
+        "blue",
+        "green",
+        "red"
+      ],
+      "default": "unverified"
+    },
+    "verification_note": {
+      "type": "string"
+    },
+    "retest_count": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "title"
+  ],
+  "rls": {
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
